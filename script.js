@@ -1,62 +1,29 @@
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.main-nav');
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
 
-if (menuButton && navigation) {
-  menuButton.addEventListener('click', () => {
-    const isOpen = navigation.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-  });
+menuToggle?.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+});
 
-  navigation.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navigation.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
-    });
-  });
-}
+navLinks?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+}));
 
-const revealTargets = document.querySelectorAll(
-  '.intro-layout, .section-heading, .service-row, .work-card, .process-grid article, .contact-layout, .statement-inner'
-);
-revealTargets.forEach((element) => element.classList.add('reveal'));
-
+const items = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        currentObserver.unobserve(entry.target);
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
-
-  revealTargets.forEach((element) => observer.observe(element));
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  items.forEach(item => observer.observe(item));
 } else {
-  revealTargets.forEach((element) => element.classList.add('is-visible'));
+  items.forEach(item => item.classList.add('visible'));
 }
 
-const year = document.getElementById('year');
-if (year) year.textContent = new Date().getFullYear();
-
-/* progress bar + card spotlight (skipped for reduced motion) */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const progress = document.querySelector('.progress');
-if (progress && !reduceMotion) {
-  const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-}
-if (!reduceMotion) {
-  document.querySelectorAll('.work-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-}
+document.getElementById('year').textContent = new Date().getFullYear();

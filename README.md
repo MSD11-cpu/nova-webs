@@ -1,28 +1,32 @@
-# Nova Webs website
+# Nova Webs — Final Portfolio Website
 
-A responsive, single-page portfolio website for Nova Webs. Built with plain HTML, CSS and JavaScript; no build tools or package installation required.
+A dark, motion-led, mobile-first portfolio and lead-generation website for Nova Webs.
 
-## Files
-- `index.html` — page structure and content
-- `styles.css` — visual design and responsive styles
-- `script.js` — mobile navigation, scroll reveals and current year
+## Included
+- `index.html` — complete page structure and content
+- `styles.css` — dark theme, responsive layout, hover effects and animations
+- `script.js` — mobile navigation and scroll reveal animations
+- `assets/apapa.jpg`, `assets/hommy.jpg`, `assets/crimmd.jpg` — generated project showcase visuals
 
-## Before launch
-1. Replace the generic WhatsApp URL in `index.html` with the official Nova Webs WhatsApp number.
-   - Format: `https://wa.me/234XXXXXXXXXX?text=Hello%20Nova%20Webs...`
-   - Use country code 234 and omit the leading zero.
-2. Review all project descriptions and live links to ensure they are still accurate.
-3. Update the footer year automatically updates through JavaScript.
+## WhatsApp contact
+The website is connected to **0707 397 7483** using the international WhatsApp URL:
+`https://wa.me/2347073977483`
 
-## Deploy with Vercel
-1. Import the `nova-webs` GitHub repository into Vercel.
-2. Choose **Other** as the framework preset if prompted.
-3. Leave build command and output directory empty/default; this is a static site.
-4. Deploy.
+All main contact buttons open WhatsApp with a pre-filled enquiry message. Visitors can edit the message before sending.
 
-You can also use GitHub Pages by enabling it in the repository's Settings → Pages and selecting the `main` branch and `/ (root)` folder.
+## Publish using GitHub + Vercel
+1. Extract this ZIP on your phone.
+2. Open `https://github.com/MSD11-cpu/nova-webs`.
+3. Remove or replace the previous `index.html`, `styles.css`, `script.js`, and `README.md`.
+4. Upload the new files and the complete `assets` folder, keeping the folder structure exactly as shown.
+5. Commit the changes to the `main` branch.
+6. Vercel should redeploy the connected repository automatically.
 
-## Notes
-- Google Fonts are loaded from Google Fonts, so typography falls back to system fonts if the service is unavailable.
-- The portfolio artwork is made with CSS and HTML, not photographs.
-- The site is mobile-first and includes a reduced-motion accessibility preference.
+This is a static website; no build command or framework is required.
+
+## Before running ads
+- Open the deployed website on your phone and test every project link and WhatsApp button.
+- Confirm the displayed WhatsApp number is correct.
+- Use a clear ad message that matches the page offer (for example, request a free website demo).
+- The generated project visuals are illustrative portfolio imagery; the project cards link to the corresponding live project websites.
+- No invented client testimonials, ratings or performance statistics are included.
