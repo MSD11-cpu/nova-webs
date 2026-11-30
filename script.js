@@ -39,3 +39,24 @@ if ('IntersectionObserver' in window) {
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
+/* progress bar + card spotlight (skipped for reduced motion) */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const progress = document.querySelector('.progress');
+if (progress && !reduceMotion) {
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+if (!reduceMotion) {
+  document.querySelectorAll('.work-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+}
